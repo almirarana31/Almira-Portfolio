@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { education, experience, research, site } from '../content/profile'
-import { ResumeLinks, SkillGroups } from '../components/ui'
+import { Art, ResumeLinks, SkillGroups } from '../components/ui'
 import { config } from '../lib/config'
-import { getLens, read } from '../lib/model'
+import { getLens, published, read } from '../lib/model'
 import { useInteractive } from '../app/useInteractive'
 
 type Page = 'experience' | 'research' | 'about' | 'contact' | 'missing'
+const internshipProject = published.find(project => project.slug === 'privasimu')
 function Intro({ title, children }: { title: string; children: string }) {
   return <div className="page-intro"><Link className="breadcrumb" to="/">Home</Link><h1>{title}</h1><p>{children}</p></div>
 }
@@ -29,18 +30,21 @@ export default function Info({ page }: { page: Page }) {
     <div className="reading timeline">{['Employment', 'Teaching', 'Leadership'].map(group => <section key={group} id={group.toLowerCase()} tabIndex={-1}>
       <h2>{group}</h2>{experience.filter(item => item.group === group).map(item => <article className="panel timeline-item" key={item.title}>
         <p className="eyebrow">{item.date}{item.location && ' · ' + item.location}</p><h3>{item.title}</h3><p className="muted">{item.organisation}</p><p>{item.description}</p>
-        {item.organisation === 'PRIVASIMU' && <Link className="text-link" to="/projects/privasimu">Read the case study</Link>}
+        {item.organisation === 'PRIVASIMU' && internshipProject && <>
+          {internshipProject.thumbnail && <figure className="experience-media"><Art project={internshipProject}/><figcaption>{internshipProject.thumbnail.caption}</figcaption></figure>}
+          <Link className="text-link" to="/projects/privasimu">Read the case study</Link>
+        </>}
       </article>)}</section>)}</div>
   </>
   if (page === 'research') return <>
-    <Intro title="Research & education">My academic work explores AI privacy, ethics and how to communicate technical trade-offs.</Intro>
-    <section className="reading"><h2>Research presentations</h2><p>Presented research at ICoICT 2025 and EECSI 2026.</p>
+    <Intro title="Research & education">My academic work explores AI privacy, ethics and social media engagement.</Intro>
+    <section className="reading"><h2>Papers and presentations</h2>
       {research.map(item => <article className="panel timeline-item" key={item.title}>
         <h3>{item.title}</h3>
         {item.authors && <p className="muted">{item.authors}</p>}
         {(item.venue || item.year) && <p className="muted">{[item.venue, item.year].filter(Boolean).join(' · ')}</p>}
         <p>{item.summary}</p>
-        {item.url && <a className="text-link" href={item.url}>Read the paper</a>}
+        {item.link && <a className="text-link" href={item.link.url}>{item.link.label}</a>}
       </article>)}
     </section>
     <section className="section reading"><h2>Academic projects</h2><Link className="text-link" to="/projects/ai-privacy">Does AI Invade Your Privacy?</Link></section>

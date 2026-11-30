@@ -27,7 +27,7 @@ export function validate() {
   require(!config.socialImage || asset(config.socialImage, 'images'), 'Social image must exist under public/images.')
   for (const social of config.socials) require(social.label && https(social.url), 'Invalid social link.')
   for (const paper of research) {
-    require(paper.title.trim() && paper.summary.trim() && (!paper.url || https(paper.url)), 'Invalid research entry: ' + paper.title)
+    require(paper.title.trim() && paper.summary.trim() && (!paper.link || (paper.link.label.trim() && https(paper.link.url))), 'Invalid research entry: ' + paper.title)
   }
   for (const resume of config.resumes) {
     require(resume.label && resume.size && resume.src.endsWith('.pdf') && asset(resume.src, 'resumes'), 'Missing or invalid résumé PDF.')

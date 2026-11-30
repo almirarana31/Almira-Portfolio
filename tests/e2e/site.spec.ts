@@ -32,7 +32,7 @@ test('keyboard skip, navigation, case studies and active links', async ({ page }
   await page.getByRole('navigation').getByRole('link', { name: 'Work' }).click()
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page')
   await page.getByRole('link', { name: 'File Butler', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Proposed workflow' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible()
   await page.getByRole('link', { name: 'Back to work' }).click()
   await expect(page.getByRole('heading', { name: 'Work', exact: true })).toBeVisible()
 })
@@ -65,8 +65,11 @@ test('filters, URL replay, history, empty state and reset', async ({ page }) => 
   await page.getByRole('button', { name: 'Show all projects' }).click()
   await expect(page.getByRole('status')).toHaveText('4 projects')
   await page.getByLabel('Search projects').fill('discord')
-  await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Concept')
-  await expect(page.getByRole('link', { name: 'TicketNest' })).toBeVisible()
+  const status = page.getByRole('combobox', { name: 'Status', exact: true })
+  await status.selectOption('Internship')
+  await expect(page.getByRole('status')).toHaveText('0 projects')
+  await status.selectOption('')
+  await expect(page.getByRole('link', { name: 'TicketNest', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(page.getByRole('status')).toHaveText('4 projects')
 })
@@ -107,11 +110,34 @@ test('unknown and draft routes recover and optional assets fall back', async ({ 
     await expect(page.getByRole('link', { name: 'Browse work' })).toBeVisible()
   }
   await page.goto('/projects/privasimu')
-  await expect(page.getByText('Illustration', { exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('img', { name: /PRIVASIMU dashboard/ })).toBeVisible()
   await page.goto('/contact')
   await expect(page.getByText('Public contact details are currently unavailable.')).toBeVisible()
   await expect(page.getByText('A public résumé is currently unavailable.')).toBeVisible()
   await expect(page.locator('[download], [href^="mailto:"]')).toHaveCount(0)
+})
+
+test('published evidence loads and project repositories are accessible on cards and case studies', async ({ page }) => {
+  await page.goto('/projects')
+  for (const [title, slug, repository] of [
+    ['Does AI Invade Your Privacy?', 'ai-privacy', 'ai-privacy'],
+    ['File Butler', 'file-butler', 'File-Butler'],
+    ['TicketNest', 'ticketnest', 'TicketNest-v2.0'],
+  ]) {
+    const href = 'https://github.com/almirarana31/' + repository
+    await expect(page.getByRole('link', { name: title + ' on GitHub', exact: true })).toHaveAttribute('href', href)
+    await page.goto('/projects/' + slug)
+    await expect(page.getByRole('link', { name: 'View on GitHub', exact: true })).toHaveAttribute('href', href)
+    expect(await page.locator('.case-grid img').evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.naturalWidth })).toBeGreaterThan(0)
+    const trigger = page.getByRole('button', { name: /Enlarge:/ }).first()
+    await trigger.click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+    await page.goto('/projects')
+  }
+  await page.goto('/experience')
+  expect(await page.locator('.experience-media img').evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.naturalWidth })).toBeGreaterThan(0)
 })
 
 test('prerendered HTML contains content, metadata and safe asset responses', async ({ request }) => {
@@ -134,7 +160,7 @@ test('static deep links retain readable content without scripts', async ({ brows
   try {
     const page = await context.newPage()
     await page.goto('/projects')
-    await page.getByRole('link', { name: 'Does AI Invade Your Privacy?' }).click()
+    await page.getByRole('link', { name: 'Does AI Invade Your Privacy?', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Does AI Invade Your Privacy?' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'My contribution' })).toBeVisible()
   } finally { await context.close() }

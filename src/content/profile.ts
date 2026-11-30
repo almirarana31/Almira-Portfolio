@@ -21,10 +21,24 @@ export const education = [
   { title: 'Engineering Foundation Year', organisation: 'University of Twente', date: 'Sep 2022 – Jun 2023' },
 ]
 type Publication = {
-  title: string; summary: string; authors?: string; venue?: string; year?: number; url?: string
+  title: string; summary: string; authors?: string; venue?: string; year?: number
+  link?: { url: string; label: string }
 }
 export const research: Publication[] = [
-  { title: 'Ethical Boundaries in the Age of AI: Balancing Innovation and Privacy Protection', summary: 'Research on the tension between AI innovation and the protection of individual privacy.' },
+  {
+    title: 'Ethical Boundaries in the Age of AI: Balancing Innovation and Privacy Protection',
+    summary: 'Research on the tension between AI innovation and the protection of individual privacy.',
+    authors: 'Almira Farahiyah Shafiqa Rana, Abyan Ali Kartasasmita, Edward Liandi, Nunung Nurul Qomariyah, Feri Setiawan',
+    venue: 'EECSI', year: 2026,
+    link: { url: 'https://eecsi.org/wp-content/uploads/2026/08/Conference-Program-EECSI-2026.pdf#page=36', label: 'View presentation in conference programme (PDF)' },
+  },
+  {
+    title: 'Evaluating Mental Health Awareness on TikTok and Twitter with Sentiment Analysis and XGBoost',
+    summary: 'A comparison of engagement with mental health awareness content on TikTok and Twitter using sentiment analysis and machine learning.',
+    authors: 'Almira Farahiyah Shafiqa Rana, Troy Poetra Prajoga, Pranav Harish Nathani, Nunung Nurul Qomariyah, Raymond Bahana',
+    venue: 'ICoICT', year: 2025,
+    link: { url: 'https://doi.org/10.1109/ICOICT66265.2025.11192874', label: 'View paper on IEEE Xplore' },
+  },
 ]
 export const skills = [
   { title: 'IT & Product', items: ['Technical documentation', 'Platform presentations', 'Customer support'] },

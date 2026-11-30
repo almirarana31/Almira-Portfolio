@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, FileText, Folder, Layers3, LockKeyhole, Ticket, X } from 'lucide-react'
+import { ArrowUpRight, FileText, Folder, Github, Layers3, LockKeyhole, Ticket, X } from 'lucide-react'
 import type { Media, Project } from '../content/project-schema'
 import { config } from '../lib/config'
 import { skills } from '../content/profile'
@@ -21,6 +21,7 @@ export function Art({ project, eager = false }: { project: Project; eager?: bool
 }
 
 export function ProjectCard({ project, heading: Title = 'h3' }: { project: Project; heading?: 'h2' | 'h3' }) {
+  const repository = project.links.find(link => link.kind === 'repo')
   return <article className="project-card">
     <Art project={project} />
     <div className="project-info">
@@ -28,6 +29,7 @@ export function ProjectCard({ project, heading: Title = 'h3' }: { project: Proje
       <Title><Link to={'/projects/' + project.slug}>{project.title}<ArrowUpRight aria-hidden="true" size={19}/></Link></Title>
       <p>{project.summary}</p>
       <div className="tags">{project.categories.map(category => <span key={category}>{category}</span>)}</div>
+      {repository && <a className="text-link project-repo" href={repository.url} aria-label={project.title + ' on GitHub'}><Github size={17} aria-hidden="true"/> GitHub</a>}
     </div>
   </article>
 }

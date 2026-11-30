@@ -1,4 +1,25 @@
-import type { Project } from './project-schema.ts'
+import type { Media, Project } from './project-schema.ts'
+
+const privacyDataset: Media = {
+  src: '/images/projects/ai-privacy/repository-view.png', width: 1844, height: 917,
+  alt: 'Privacy Playground Dataset Explorer with dataset choices and cards for overview, distribution and features',
+  caption: 'Dataset Explorer screenshot from the project’s GitHub README.',
+}
+const privasimuDashboard: Media = {
+  src: '/images/projects/privasimu/public-dashboard.webp', width: 2732, height: 1900,
+  alt: 'PRIVASIMU dashboard with assessment history, compliance charts and a task list',
+  caption: 'Dashboard image from PRIVASIMU’s public website, shown for product context.',
+}
+const fileButlerMedia: Media[] = [
+  { src: '/images/projects/file-butler/organize-preview.png', width: 1375, height: 900, alt: 'File Butler preview listing sample files, proposed folders and selection checkboxes', caption: 'Organize preview with sample files and proposed destinations.' },
+  { src: '/images/projects/file-butler/duplicates.png', width: 1375, height: 900, alt: 'File Butler duplicate scan in dark mode', caption: 'Exact duplicate results before selection for quarantine.' },
+  { src: '/images/projects/file-butler/bulk-rename.png', width: 1375, height: 900, alt: 'File Butler bulk rename preview with original and proposed PDF filenames', caption: 'Bulk rename preview showing proposed names before applying changes.' },
+]
+const ticketnestTranscript: Media = {
+  src: '/images/projects/ticketnest/transcript.png', width: 1120, height: 710,
+  alt: 'TicketNest HTML transcript with a short example conversation between a requester and a support agent',
+  caption: 'HTML export rendered by TicketNest using fictional messages and identifiers.',
+}
 
 export const projects: Project[] = [
   {
@@ -6,12 +27,14 @@ export const projects: Project[] = [
     summary: 'Exploring how privacy-preserving machine learning changes what a model can learn and what users can understand.',
     type: 'Academic team project', categories: ['AI & Research', 'Software', 'IT & Product'],
     featured: true, published: true, role: 'Model & Evaluation Lead', technologies: ['DP-SGD', 'Federated learning', 'SHAP'],
-    art: 'privacy', media: [], links: [],
+    art: 'privacy', thumbnail: privacyDataset,
+    media: [privacyDataset, { src: '/images/projects/ai-privacy/live-app.png', width: 1440, height: 900, alt: 'Welcome to Privacy Playground dialog explaining the privacy and accuracy trade-off', caption: 'Welcome dialog captured from the live Privacy Playground.' }],
+    links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/ai-privacy', kind: 'repo' }, { label: 'Open live demo', url: 'https://ai-privacy-frontend.vercel.app', kind: 'demo' }],
     sections: [
       { title: 'The problem', body: 'Privacy trade-offs in machine learning are hard to see when results are presented as a single performance metric. Our academic team explored how to make those trade-offs easier to compare and discuss.' },
       { title: 'My contribution', body: 'As Model & Evaluation Lead, I focused on model comparison and evaluation for the team. The study explored differential privacy and federated learning with logistic regression and feedforward neural networks.' },
       { title: 'Evaluation approach', body: 'The project scope included cross-validation on the CDC Diabetes and Adult datasets, interpretation with SHAP, and a user survey. The team structured its communication around exploration, dataset context and interpretation.' },
-      { title: 'Limitations', body: 'Privacy and utility depend on the dataset, model and evaluation protocol. The final evaluation report and application evidence are pending clearance for this portfolio.' },
+      { title: 'Limitations', body: 'Privacy and utility depend on the dataset, model and evaluation protocol. The application demonstrates these trade-offs in the scope of the project’s experiments.' },
     ],
   },
   {
@@ -19,7 +42,8 @@ export const projects: Project[] = [
     summary: 'Web application development and technical documentation for an enterprise platform.',
     type: 'Professional experience', status: 'Internship', categories: ['IT & Product', 'Software'],
     featured: true, published: true, role: 'Information Technology Intern', dateLabel: 'Sep 2025 – Jul 2026',
-    technologies: [], art: 'platform', media: [], links: [],
+    technologies: [], art: 'platform', thumbnail: privasimuDashboard, media: [],
+    links: [{ label: 'Visit PRIVASIMU’s website', url: 'https://www.privasimu.com/', kind: 'demo' }],
     sections: [
       { title: 'The work', body: 'During my internship in Jakarta, I built web applications, supported software development and authored technical documentation.' },
       { title: 'Product communication', body: 'I led internal projects and presented the company platform to enterprise clients and partners, translating technical functionality into explanations for the audience.' },
@@ -27,24 +51,28 @@ export const projects: Project[] = [
   },
   {
     slug: 'file-butler', title: 'File Butler',
-    summary: 'A Windows-first utility concept for making repetitive file organisation easier to review.',
-    type: 'Product concept', status: 'Concept', categories: ['Software', 'IT & Product'],
-    featured: true, published: true, technologies: [], art: 'files', media: [], links: [],
+    summary: 'A Windows desktop utility for previewing file organisation, finding exact duplicates and applying batch renames.',
+    type: 'Personal software project', categories: ['Software', 'IT & Product'],
+    featured: true, published: true, technologies: ['Python', 'PySide6', 'SQLite'], art: 'files',
+    thumbnail: fileButlerMedia[0], media: fileButlerMedia,
+    links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/File-Butler', kind: 'repo' }],
     sections: [
       { title: 'The problem', body: 'Organising a cluttered folder can require many repetitive moves and renames. People need to see what will happen before applying changes to their files.' },
-      { title: 'Proposed workflow', body: 'The design brief proposes folder selection, a read-only preview with conflict feedback, explicit confirmation and an operation history for eligible reversals.' },
-      { title: 'Next steps', body: 'Verify the implementation and test the workflow using disposable example files before sharing screenshots or making release claims.' },
+      { title: 'How it works', body: 'File Butler previews proposed destinations before you apply them. Duplicate scans leave every file unselected by default, and the operation history supports undo for eligible changes.' },
+      { title: 'Limitations', body: 'The app targets local Windows folders. Its documentation lists unsupported cases, including network locations and moves across volumes.' },
     ],
   },
   {
     slug: 'ticketnest', title: 'TicketNest',
-    summary: 'A Discord support workflow concept that gives incoming requests a clear path to resolution.',
-    type: 'Product concept', status: 'Concept', categories: ['IT & Product', 'Software'],
-    featured: true, published: true, technologies: [], art: 'tickets', media: [], links: [],
+    summary: 'A self-hosted Discord bot for private support tickets, staff workflows and transcript exports.',
+    type: 'Personal software project', categories: ['IT & Product', 'Software'],
+    featured: true, published: true, technologies: ['Python', 'Discord'], art: 'tickets',
+    thumbnail: ticketnestTranscript, media: [ticketnestTranscript],
+    links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/TicketNest-v2.0', kind: 'repo' }],
     sections: [
       { title: 'The problem', body: 'Requesters need a predictable place to ask for support, and staff need to see who owns each request.' },
-      { title: 'Proposed workflow', body: 'The brief defines an intake form, ticket assignment and closure, with restricted transcripts as a design requirement. Staff and requester interactions are designed for distinct permissions.' },
-      { title: 'Next steps', body: 'Review the implementation and validate the experience with sanitised test data before sharing workflow evidence.' },
+      { title: 'How it works', body: 'Members use a category-specific intake form to open a private ticket. Staff can claim or transfer tickets, set priorities, close or reopen requests, and review transcripts and audit logs.' },
+      { title: 'Evidence', body: 'The example shows the bot’s HTML transcript export generated offline with fictional data. The GitHub repository documents the Discord setup and staff controls.' },
     ],
   },
 ]

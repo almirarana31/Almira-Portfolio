@@ -21,7 +21,7 @@ export default function Work() {
     setParams(next, { replace })
   }
   return <>
-    <div className="page-intro"><Link className="breadcrumb" to="/">Home</Link><p className="eyebrow">PORTFOLIO</p><h1>Work</h1><p>Explore academic research, enterprise IT experience and product concepts.</p></div>
+    <div className="page-intro"><Link className="breadcrumb" to="/">Home</Link><p className="eyebrow">PORTFOLIO</p><h1>Work</h1><p>Explore academic research, enterprise IT experience and personal software projects.</p></div>
     <section aria-label="Filter projects">
       <div className="filters">
         <label className="search"><span>Search projects</span><span className="search-box"><Search size={18} aria-hidden="true"/><input type="search" value={query} placeholder="Try privacy or file organisation" onChange={event => change('q', event.target.value, Boolean(query && event.target.value))}/></span></label>

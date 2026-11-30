@@ -16,7 +16,7 @@ For a local demonstration, add an entry to `videos` with `src`, `title`, `captio
 
 ## Add a publication or position
 
-Edit `research`, `education`, `experience` and `skills` in `src/content/profile.ts`. A research entry has an exact `title` and `summary`. Add `authors` in publication order, exact `venue`, numeric `year` and a verified HTTPS `url` such as a DOI resolver when available. Use plain text. Use the existing employment, teaching or leadership groups when adding a role.
+Edit `research`, `education`, `experience` and `skills` in `src/content/profile.ts`. A research entry has an exact `title` and `summary`. Add `authors` in publication order, `venue`, and numeric `year`. Use `link: { url, label }` for a verified HTTPS destination and describe what opens, such as the publisher record or conference programme. Use plain text. Use the existing employment, teaching or leadership groups when adding a role.
 
 ## Configure contact, résumé and SEO
 
@@ -31,10 +31,10 @@ Edit `research`, `education`, `experience` and `skills` in `src/content/profile.
 | --- | --- |
 | Contact | Approved professional email, LinkedIn and GitHub URLs. |
 | Résumé | Approved redacted PDF and optional role-specific versions. The supplied CV was used as a content reference. |
-| AI privacy project | Final report, exact timeframe, approved app and repository links, approved media and any publishable metrics with evaluation protocol. |
-| PRIVASIMU | Permission for any company material you want to add, including screenshots or internal details. |
-| File Butler and TicketNest | Working repositories, verified implementation and release status, and approved screenshots or workflow recordings. Both currently describe design briefs as concepts. |
+| AI privacy project | Final report, exact timeframe and any publishable metrics with evaluation protocol. The gallery includes a live capture and a screenshot from the public repository. |
+| PRIVASIMU | The portfolio uses the dashboard image from the employer’s public website for context. Obtain approval before adding internal screens or employer files. |
+| File Butler and TicketNest | Public repository links and product evidence are included. Add an approved Discord interface capture if you want to show TicketNest’s in-server workflow. |
 | Additional projects | Implementation evidence and publication permission for CherryPick, Desktop Pet, Animal Parks, Neonockout and coursework. |
-| Research | Exact proceedings entry for each presentation, co-author order, abstract, year, venue and DOI or paper link. The named paper is quoted as listed in the CV. |
+| Research | The ICoICT paper links to its DOI. Update the EECSI presentation’s conference programme link when a verified paper URL is available. |
 | Profile | Confirmation of ongoing roles and enrolments, and an approved headshot if desired. |
 | Domain | Chosen HTTPS origin and approved social share image if desired. |

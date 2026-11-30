@@ -13,9 +13,10 @@ export default function CaseStudy() {
       <p className="eyebrow">{project.type}{project.status && project.status !== 'Concept' && ' · ' + project.status}</p>
       <h1>{project.title}</h1><p>{project.summary}</p>
       <div className="tags">{project.categories.map(category => <span key={category}>{category}</span>)}</div>
+      {project.links.length > 0 && <div className="hero-actions" aria-label="Project links">{project.links.map(link => <a className="button secondary" key={link.url} href={link.url}>{link.label}</a>)}</div>}
     </div>
     <div className="case-grid">
-      <Art project={project} eager/>
+      <figure><Art project={project} eager/>{project.thumbnail && <figcaption>{project.thumbnail.caption}</figcaption>}</figure>
       <aside className="panel case-facts" aria-label="Project details"><h2>Project details</h2><dl>
         {project.role && <><dt>Role</dt><dd>{project.role}</dd></>}
         {project.dateLabel && <><dt>Timeframe</dt><dd>{project.dateLabel}</dd></>}
@@ -24,7 +25,6 @@ export default function CaseStudy() {
       </dl></aside>
     </div>
     <div className="reading case-body">{project.sections.map(section => <section key={section.title}><h2>{section.title}</h2><p>{section.body}</p></section>)}
-      {project.links.length > 0 && <section><h2>Project links</h2><ul>{project.links.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul></section>}
     </div>
     <Gallery media={project.media}/>
     {!!project.videos?.length && <section className="section reading"><h2>Project videos</h2>

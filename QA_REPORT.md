@@ -4,7 +4,7 @@
 
 **Environment** Windows, Node 22.23.5 for final lint, type checking, tests and builds. A clean lockfile install also ran on Node 26.13.0 with npm 11.20.0. Browser coverage used Playwright 1.65.1 with headless Chromium 159. Firefox, WebKit, physical devices and screen readers were outside the exercised browser matrix.
 
-## Result
+## Initial build verification
 
 - **Build and dependency check passed.** A clean install from the lockfile completed, npm’s advisory check reported zero vulnerabilities, and the final Node 22 build produced ten public route pages plus a 404, local styles, scripts, fonts, font licences and crawler settings in `dist/`.
 - **Automated checks passed.** ESLint, strict TypeScript, eight Vitest/React Testing Library tests and 18 Chromium Playwright tests. The Playwright count includes two screenshot runs and two axe runs over ten pages each.
@@ -76,5 +76,15 @@ These are local lab measurements. The SEO crawl gate remains on in the owner-rev
 | Home | [Desktop Home](qa/screenshots/desktop-home.png) | [Mobile Home](qa/screenshots/mobile-home.png) |
 | Work | [Desktop Work](qa/screenshots/desktop-work.png) | [Mobile Work](qa/screenshots/mobile-work.png) |
 | AI privacy case study | [Desktop case study](qa/screenshots/desktop-case-study.png) | [Mobile case study](qa/screenshots/mobile-case-study.png) |
+| Experience | [Desktop experience](qa/screenshots/desktop-experience.png) | [Mobile experience](qa/screenshots/mobile-experience.png) |
 
-The project illustrations are original portfolio graphics labelled as illustrations. The six files above capture the portfolio itself.
+## Project evidence update
+
+The current screenshots show the portfolio with seven genuine product images. The Lighthouse figures above are from the initial owner-review build.
+
+- AI Privacy uses the [public project README](https://github.com/almirarana31/ai-privacy) and a Chromium capture of the [live playground](https://ai-privacy-frontend.vercel.app).
+- File Butler uses three screenshots published in its [public project repository](https://github.com/almirarana31/File-Butler).
+- TicketNest uses a capture of the [project’s transcript renderer](https://github.com/almirarana31/TicketNest-v2.0/blob/main/ticketnest/transcripts.py). It ran offline with fictional messages and identifiers. The capture shows the exported document.
+- PRIVASIMU uses the dashboard image from its [official public website](https://www.privasimu.com/). Its caption identifies it as product context.
+
+The updated build passed lint, type checking, eight unit and component tests, and 19 Chromium tests. The browser suite checks the three GitHub link destinations in the portfolio, image decoding, gallery dismissal and focus return, and the dashboard image on the Experience page.

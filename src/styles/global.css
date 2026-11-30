@@ -116,7 +116,10 @@ img { display: block; max-width: 100%; height: auto; }
 .tags { margin-top: 14px; }
 .tags span { background: var(--soft); color: var(--primary); border-radius: 24px; padding: 3px 9px; font-size: .79rem; font-weight: 600; }
 .art { aspect-ratio: 16 / 10; width: 100%; display: grid; place-items: center; overflow: hidden; border-radius: 12px; position: relative; isolation: isolate; background: var(--art-bg); color: var(--ink); }
-.art.real { object-fit: cover; }
+.art.real { object-fit: contain; background: var(--soft); }
+.project-repo { position: relative; z-index: 1; margin-top: 8px; }
+.experience-media { margin-top: 16px; }
+.case-grid figcaption, .experience-media figcaption { margin-top: 8px; }
 .art-privacy { --art-bg: #e0d6f4; --ink: #594580; --line: #a991c3; }
 .art-platform { --art-bg: #d5e2cd; --ink: #405744; --line: #8ca88d; }
 .art-files { --art-bg: #f5e0cd; --ink: #844e36; --line: #cc9d80; }

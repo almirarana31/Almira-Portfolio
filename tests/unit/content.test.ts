@@ -8,7 +8,7 @@ describe('content and discovery', () => {
     expect(() => execFileSync(process.execPath, ['scripts/prepare.mjs'])).not.toThrow()
   })
   it('combines words, category and status without duplicates', () => {
-    expect(filterProjects('windows repetitive', 'Software', 'Concept').map(project => project.slug)).toEqual(['file-butler'])
+    expect(filterProjects('windows duplicates', 'Software', '').map(project => project.slug)).toEqual(['file-butler'])
     expect(filterProjects('federated learning', 'AI & Research', '').map(project => project.slug)).toEqual(['ai-privacy'])
     expect(filterProjects('nonexistent', '', '')).toEqual([])
     expect(new Set(filterProjects('', '', '').map(project => project.slug)).size).toBe(published.length)
