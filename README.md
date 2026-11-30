@@ -4,7 +4,7 @@ A static React and TypeScript portfolio for Australian technology recruiters. Th
 
 ## Run locally
 
-Use the latest patch of Node.js 22 LTS and npm. From the project root:
+Use the latest patch of Node.js 26 LTS and npm. From the project root:
 
 ```sh
 npm ci
@@ -36,7 +36,7 @@ Playwright starts a production preview on port 4173. Leave that port available w
 ## Deploy to Vercel after owner approval
 
 1. Review the publication checklist in [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Put the approved source and lockfile in a Git repository. Keep private evidence and original CVs outside the public repository.
-2. In Vercel, choose **Add New → Project**, import the repository and select the portfolio root. The checked-in configuration specifies the Vite preset, install command `npm ci`, build command `npm run build`, and output directory `dist`. Use the latest patch of Node 22. The intended personal site is suitable for Hobby subject to its usage and plan terms. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+2. In Vercel, choose **Add New → Project**, import the repository and select the portfolio root. The checked-in configuration specifies the Vite preset, install command `npm ci`, build command `npm run build`, and output directory `dist`. The `engines.node` setting in `package.json` selects Node.js 26.x for new deployments. The intended personal site is suitable for Hobby subject to its usage and plan terms. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) · [Node.js 26 on Vercel](https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel) · [Vercel Hobby](https://vercel.com/docs/plans/hobby)
 3. When you know the production origin, set `siteUrl` in `site.config.json` and rebuild. It can be the project’s Vercel URL or an owned custom domain. Before that, the build requests no indexing and leaves the sitemap and canonical URLs unset.
 4. For a custom domain, add it under the project’s **Settings → Domains**. At your DNS provider, apply the records Vercel shows for the domain. Wait for verification and HTTPS issuance, then check that the canonical hostname matches `siteUrl`. [Vercel custom domain guide](https://vercel.com/docs/domains/set-up-custom-domain)
 5. Open a project deep link directly and refresh it. Inspect View Page Source for its route-specific title and canonical URL, then check `/sitemap.xml`, `/robots.txt`, missing routes, missing assets, the favicon and any approved résumé. Spot-check social previews with the destination platform’s preview tool after configuring an approved image.
