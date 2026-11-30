@@ -1,4 +1,5 @@
 import type { Media, Project } from './project-schema.ts'
+import { showcaseProjects } from './showcase-projects.ts'
 
 const privacyDataset: Media = {
   src: '/images/projects/ai-privacy/repository-view.png', width: 1844, height: 917,
@@ -15,6 +16,16 @@ const fileButlerMedia: Media[] = [
   { src: '/images/projects/file-butler/duplicates.png', width: 1375, height: 900, alt: 'File Butler duplicate scan in dark mode', caption: 'Exact duplicate results before selection for quarantine.' },
   { src: '/images/projects/file-butler/bulk-rename.png', width: 1375, height: 900, alt: 'File Butler bulk rename preview with original and proposed PDF filenames', caption: 'Bulk rename preview showing proposed names before applying changes.' },
 ]
+const ticketnestDiscordTicket: Media = {
+  src: '/images/projects/ticketnest/discord-ticket-redacted.png', width: 1005, height: 550,
+  alt: 'TicketNest in Discord showing a closed ticket, its activity history and staff controls, with the title redacted',
+  caption: 'TicketNest’s closed-ticket view in Discord. The ticket title has been redacted.',
+}
+const ticketnestDiscordIntake: Media = {
+  src: '/images/projects/ticketnest/discord-intake.png', width: 818, height: 302,
+  alt: 'TicketNest support panel in Discord with a category dropdown for opening a private ticket',
+  caption: 'TicketNest’s support panel in Discord, where members select a category to open a private ticket.',
+}
 const ticketnestTranscript: Media = {
   src: '/images/projects/ticketnest/transcript.png', width: 1120, height: 710,
   alt: 'TicketNest HTML transcript with a short example conversation between a requester and a support agent',
@@ -67,12 +78,13 @@ export const projects: Project[] = [
     summary: 'A self-hosted Discord bot for private support tickets, staff workflows and transcript exports.',
     type: 'Personal software project', categories: ['IT & Product', 'Software'],
     featured: true, published: true, technologies: ['Python', 'Discord'], art: 'tickets',
-    thumbnail: ticketnestTranscript, media: [ticketnestTranscript],
+    thumbnail: ticketnestDiscordTicket, media: [ticketnestDiscordIntake, ticketnestDiscordTicket, ticketnestTranscript],
     links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/TicketNest-v2.0', kind: 'repo' }],
     sections: [
       { title: 'The problem', body: 'Requesters need a predictable place to ask for support, and staff need to see who owns each request.' },
       { title: 'How it works', body: 'Members use a category-specific intake form to open a private ticket. Staff can claim or transfer tickets, set priorities, close or reopen requests, and review transcripts and audit logs.' },
-      { title: 'Evidence', body: 'The example shows the bot’s HTML transcript export generated offline with fictional data. The GitHub repository documents the Discord setup and staff controls.' },
+      { title: 'Evidence', body: 'The gallery shows the bot’s intake panel and closed-ticket controls in Discord, alongside an HTML transcript export generated offline with fictional data.' },
     ],
   },
+  ...showcaseProjects,
 ]

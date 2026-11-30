@@ -6,7 +6,11 @@ const pages = [
   ['/research', 'Research & education'], ['/about', 'About Almira'], ['/contact', 'Contact'],
   ['/projects/ai-privacy', 'Does AI Invade Your Privacy?'], ['/projects/privasimu', 'PRIVASIMU'],
   ['/projects/file-butler', 'File Butler'], ['/projects/ticketnest', 'TicketNest'],
+  ['/projects/desktop-pet', 'Pocket Companion'], ['/projects/cherrypick', 'CherryPick'],
+  ['/projects/animal-parks', 'Animal Parks'], ['/projects/the-last-department', 'The Last Department'],
+  ['/projects/the-ward', 'The Ward'],
 ] as const
+const projectCount = pages.filter(([path]) => path.startsWith('/projects/')).length
 
 test('published routes render and survive refresh', async ({ page }) => {
   const errors: string[] = []
@@ -54,7 +58,7 @@ test('mobile menu keyboard and Escape restore focus', async ({ page }) => {
 })
 
 test('filters, URL replay, history, empty state and reset', async ({ page }) => {
-  await page.goto('/projects?q=windows')
+  await page.goto('/projects?q=windows+duplicates')
   await expect(page.getByRole('status')).toHaveText('1 project')
   await page.getByRole('button', { name: 'AI & Research' }).click()
   await expect(page.getByRole('heading', { name: 'No matching projects' })).toBeVisible()
@@ -63,7 +67,7 @@ test('filters, URL replay, history, empty state and reset', async ({ page }) => 
   await page.goForward()
   await expect(page.getByRole('status')).toHaveText('0 projects')
   await page.getByRole('button', { name: 'Show all projects' }).click()
-  await expect(page.getByRole('status')).toHaveText('4 projects')
+  await expect(page.getByRole('status')).toHaveText(projectCount + ' projects')
   await page.getByLabel('Search projects').fill('discord')
   const status = page.getByRole('combobox', { name: 'Status', exact: true })
   await status.selectOption('Internship')
@@ -71,7 +75,7 @@ test('filters, URL replay, history, empty state and reset', async ({ page }) => 
   await status.selectOption('')
   await expect(page.getByRole('link', { name: 'TicketNest', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
-  await expect(page.getByRole('status')).toHaveText('4 projects')
+  await expect(page.getByRole('status')).toHaveText(projectCount + ' projects')
 })
 
 test('individual career lenses retain work, persist and respect shared URLs', async ({ page }) => {
@@ -80,10 +84,11 @@ test('individual career lenses retain work, persist and respect shared URLs', as
   for (const name of ['All work', 'IT & Product', 'Software', 'AI & Research', 'Game Development']) {
     await buttons.getByRole('button', { name, exact: true }).click()
     await expect(buttons.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('#selected-work .project-card')).toHaveCount(4)
+    await expect(page.locator('#selected-work .project-card')).toHaveCount(projectCount)
   }
   await page.goto('/')
   await expect(buttons.getByRole('button', { name: 'Game Development' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#selected-work .project-card').first()).toContainText('Animal Parks')
   await page.goto('/?lens=ai')
   await expect(page.locator('#selected-work .project-card').first()).toContainText('Does AI Invade Your Privacy?')
 })
@@ -104,7 +109,7 @@ test('theme modes, persistence, system scheme and reduced motion', async ({ page
 })
 
 test('unknown and draft routes recover and optional assets fall back', async ({ page }) => {
-  for (const path of ['/projects/cherrypick', '/invalid']) {
+  for (const path of ['/projects/neonockout', '/invalid']) {
     expect((await page.goto(path))?.status()).toBe(404)
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Browse work' })).toBeVisible()
@@ -123,6 +128,8 @@ test('published evidence loads and project repositories are accessible on cards 
     ['Does AI Invade Your Privacy?', 'ai-privacy', 'ai-privacy'],
     ['File Butler', 'file-butler', 'File-Butler'],
     ['TicketNest', 'ticketnest', 'TicketNest-v2.0'],
+    ['Pocket Companion', 'desktop-pet', 'Desktop-Pet'],
+    ['CherryPick', 'cherrypick', 'CherryPick'],
   ]) {
     const href = 'https://github.com/almirarana31/' + repository
     await expect(page.getByRole('link', { name: title + ' on GitHub', exact: true })).toHaveAttribute('href', href)
@@ -147,6 +154,8 @@ test('prerendered HTML contains content, metadata and safe asset responses', asy
     const html = await response.text()
     expect(html).toContain('<meta property="og:title"')
     expect(html).toContain('<h1')
+    expect(html).not.toContain('Loading page')
+    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[\s>]/)
     if (typeof heading === 'string') expect(html.replaceAll('&amp;', '&')).toContain(heading)
     expect(html).not.toContain('evidenceNotes')
   }

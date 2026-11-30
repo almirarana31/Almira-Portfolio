@@ -80,7 +80,7 @@ These are local lab measurements. The SEO crawl gate remains on in the owner-rev
 
 ## Project evidence update
 
-The current screenshots show the portfolio with seven genuine product images. The Lighthouse figures above are from the initial owner-review build.
+The evidence update added genuine product images. The Lighthouse figures above are from the initial owner-review build.
 
 - AI Privacy uses the [public project README](https://github.com/almirarana31/ai-privacy) and a Chromium capture of the [live playground](https://ai-privacy-frontend.vercel.app).
 - File Butler uses three screenshots published in its [public project repository](https://github.com/almirarana31/File-Butler).
@@ -88,3 +88,7 @@ The current screenshots show the portfolio with seven genuine product images. Th
 - PRIVASIMU uses the dashboard image from its [official public website](https://www.privasimu.com/). Its caption identifies it as product context.
 
 The updated build passed lint, type checking, eight unit and component tests, and 19 Chromium tests. The browser suite checks the three GitHub link destinations in the portfolio, image decoding, gallery dismissal and focus return, and the dashboard image on the Experience page.
+
+## Game and software additions
+
+Pocket Companion uses native project screenshots. CherryPick was captured from the actual Chrome extension in a fresh browser profile. Animal Parks uses store artwork made from in-game captures, The Last Department uses labelled promotional art, and The Ward uses screenshots from the team presentation. The Last Department link uses its documented place ID. Animal Parks links to the creator profile while its direct experience URL awaits verification.

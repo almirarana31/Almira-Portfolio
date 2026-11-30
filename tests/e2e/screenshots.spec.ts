@@ -8,7 +8,11 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
-      await page.locator('main img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())))
+      await page.locator('main img').evaluateAll(images => Promise.all(images.map(element => {
+        const image = element as HTMLImageElement
+        image.loading = 'eager'
+        return image.decode()
+      })))
       await page.screenshot({ path: 'qa/screenshots/' + viewport.name + '-' + name + '.png', fullPage: true, animations: 'disabled' })
     }
   })

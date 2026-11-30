@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType, type KeyboardEvent } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Menu, X, SunMoon } from 'lucide-react'
 import Home from '../pages/Home'
@@ -6,10 +6,15 @@ import { config } from '../lib/config'
 import { read, save, themeValue, type Theme } from '../lib/model'
 import { isPublicPath, navigation, metadata } from './routes'
 
-const Work = lazy(() => import('../pages/Work'))
-const CaseStudy = lazy(() => import('../pages/CaseStudy'))
-const Info = lazy(() => import('../pages/Info'))
-export function Shell() {
+const lazyPages = {
+  Work: lazy(() => import('../pages/Work')),
+  CaseStudy: lazy(() => import('../pages/CaseStudy')),
+  Info: lazy(() => import('../pages/Info')),
+}
+type Pages = { Work: ComponentType; CaseStudy: ComponentType; Info: ComponentType<ComponentProps<typeof lazyPages.Info>> }
+
+export function Shell({ pages = lazyPages }: { pages?: Pages }) {
+  const { Work, CaseStudy, Info } = pages
   const [theme, setTheme] = useState<Theme>('system')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)

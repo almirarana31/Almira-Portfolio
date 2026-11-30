@@ -24,8 +24,8 @@ describe('content and discovery', () => {
     expect(getLens(new URLSearchParams('lens=software').get('lens'))).toBe('software')
   })
   it('excludes draft routes and gives unknown routes noindex metadata', () => {
-    expect(publicRoutes).not.toContain('/projects/cherrypick')
-    expect(metadata('/projects/cherrypick').robots).toMatch(/noindex/)
+    expect(publicRoutes).not.toContain('/projects/neonockout')
+    expect(metadata('/projects/neonockout').robots).toMatch(/noindex/)
     expect(metadata('/projects/privasimu/').title).toContain('PRIVASIMU')
     expect(metadata('/constructor').title).toContain('Page not found')
   })

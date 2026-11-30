@@ -3,7 +3,7 @@
 ## Add a case study
 
 1. Start with [the draft example](content-private/draft-project.example.json). Keep working material, verification notes and source reports outside the site source if they contain private material. The example itself stays outside `src/` and `public/`.
-2. Add a typed entry to `src/content/projects.ts`. Choose a unique, lowercase hyphenated slug and an accurate title, short summary, type and one or more categories from `categories`. Set `published: false` until cleared, then set `published: true`. Use `featured: true` to include it on Home. Set `status`, `role`, `dateLabel`, `updatedAt` and `technologies` where supported. Use the type and status labels to distinguish a concept, a prototype, an internship and a release.
+2. Add a typed entry to `src/content/projects.ts` or `src/content/showcase-projects.ts`. Choose a unique, lowercase hyphenated slug and an accurate title, short summary, type and one or more categories from `categories`. Set `published: false` until cleared, then set `published: true`. Use `featured: true` to include it on Home. Set `status`, `role`, `dateLabel`, `updatedAt` and `technologies` where supported. Use the type and status labels to distinguish a concept, a prototype, an internship and a release.
 3. Use `sections` as an ordered list of headings and plain-text paragraphs. Add the problem, intended users, your role, implemented features, design decisions, architecture, testing, challenges, outcomes, limitations and next steps as supported. Label proposed features and credit team members. Include the protocol and context for any measured outcomes.
 4. Add approved project links to `links` using `label`, `url` and `kind` (`repo`, `demo`, `paper` or `download`). Use HTTPS or a validated local `/downloads/` path for downloads. Open links before building to confirm the destination works for an unauthenticated recruiter.
 5. Run `npm run typecheck`, `npm test` and `npm run build`. Open the case study, check the Work filters and confirm the correct home ordering. When changing the initial public inventory, update the corresponding browser assertions.
@@ -34,7 +34,7 @@ Edit `research`, `education`, `experience` and `skills` in `src/content/profile.
 | AI privacy project | Final report, exact timeframe and any publishable metrics with evaluation protocol. The gallery includes a live capture and a screenshot from the public repository. |
 | PRIVASIMU | The portfolio uses the dashboard image from the employer’s public website for context. Obtain approval before adding internal screens or employer files. |
 | File Butler and TicketNest | Public repository links and product evidence are included. Add an approved Discord interface capture if you want to show TicketNest’s in-server workflow. |
-| Additional projects | Implementation evidence and publication permission for CherryPick, Desktop Pet, Animal Parks, Neonockout and coursework. |
+| Games | Animal Parks links to the Roblox creator profile until a direct experience URL is verified. The Last Department uses the place ID from its project handoff. Confirm any further games before adding them. |
 | Research | The ICoICT paper links to its DOI. Update the EECSI presentation’s conference programme link when a verified paper URL is available. |
 | Profile | Confirmation of ongoing roles and enrolments, and an approved headshot if desired. |
 | Domain | Chosen HTTPS origin and approved social share image if desired. |
