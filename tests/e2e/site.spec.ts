@@ -1,0 +1,172 @@
+import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+const pages = [
+  ['/', /Where technology/], ['/projects', 'Work'], ['/experience', 'Experience'],
+  ['/research', 'Research & education'], ['/about', 'About Almira'], ['/contact', 'Contact'],
+  ['/projects/ai-privacy', 'Does AI Invade Your Privacy?'], ['/projects/privasimu', 'PRIVASIMU'],
+  ['/projects/file-butler', 'File Butler'], ['/projects/ticketnest', 'TicketNest'],
+] as const
+
+test('published routes render and survive refresh', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  for (const [path, heading] of pages) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+  }
+  expect(errors).toEqual([])
+})
+
+test('keyboard skip, navigation, case studies and active links', async ({ page }) => {
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('main')).toBeFocused()
+  await page.getByRole('link', { name: '3.9 GPA BINUS University International' }).click()
+  await expect(page.locator('#education')).toBeFocused()
+  await page.getByRole('navigation').getByRole('link', { name: 'Work' }).click()
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('link', { name: 'File Butler', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Proposed workflow' })).toBeVisible()
+  await page.getByRole('link', { name: 'Back to work' }).click()
+  await expect(page.getByRole('heading', { name: 'Work', exact: true })).toBeVisible()
+})
+
+test('mobile menu keyboard and Escape restore focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('navigation').getByRole('link', { name: 'Home' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await page.keyboard.press('Space')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/projects$/)
+})
+
+test('filters, URL replay, history, empty state and reset', async ({ page }) => {
+  await page.goto('/projects?q=windows')
+  await expect(page.getByRole('status')).toHaveText('1 project')
+  await page.getByRole('button', { name: 'AI & Research' }).click()
+  await expect(page.getByRole('heading', { name: 'No matching projects' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('status')).toHaveText('1 project')
+  await page.goForward()
+  await expect(page.getByRole('status')).toHaveText('0 projects')
+  await page.getByRole('button', { name: 'Show all projects' }).click()
+  await expect(page.getByRole('status')).toHaveText('4 projects')
+  await page.getByLabel('Search projects').fill('discord')
+  await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('Concept')
+  await expect(page.getByRole('link', { name: 'TicketNest' })).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page.getByRole('status')).toHaveText('4 projects')
+})
+
+test('individual career lenses retain work, persist and respect shared URLs', async ({ page }) => {
+  await page.goto('/')
+  const buttons = page.getByRole('group', { name: 'Career lens' })
+  for (const name of ['All work', 'IT & Product', 'Software', 'AI & Research', 'Game Development']) {
+    await buttons.getByRole('button', { name, exact: true }).click()
+    await expect(buttons.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#selected-work .project-card')).toHaveCount(4)
+  }
+  await page.goto('/')
+  await expect(buttons.getByRole('button', { name: 'Game Development' })).toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/?lens=ai')
+  await expect(page.locator('#selected-work .project-card').first()).toContainText('Does AI Invade Your Privacy?')
+})
+
+test('theme modes, persistence, system scheme and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.goto('/')
+  const theme = page.getByLabel('Theme')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await theme.selectOption('light')
+  await page.reload()
+  await expect(theme).toHaveValue('light')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
+  await theme.selectOption('dark')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await theme.selectOption('system')
+  await expect(page.locator('.monogram')).toHaveCSS('opacity', '1')
+})
+
+test('unknown and draft routes recover and optional assets fall back', async ({ page }) => {
+  for (const path of ['/projects/cherrypick', '/invalid']) {
+    expect((await page.goto(path))?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Browse work' })).toBeVisible()
+  }
+  await page.goto('/projects/privasimu')
+  await expect(page.getByText('Illustration', { exact: true }).first()).toBeVisible()
+  await page.goto('/contact')
+  await expect(page.getByText('Public contact details are currently unavailable.')).toBeVisible()
+  await expect(page.getByText('A public résumé is currently unavailable.')).toBeVisible()
+  await expect(page.locator('[download], [href^="mailto:"]')).toHaveCount(0)
+})
+
+test('prerendered HTML contains content, metadata and safe asset responses', async ({ request }) => {
+  for (const [path, heading] of pages) {
+    const response = await request.get(path)
+    expect(response.ok()).toBe(true)
+    const html = await response.text()
+    expect(html).toContain('<meta property="og:title"')
+    expect(html).toContain('<h1')
+    if (typeof heading === 'string') expect(html.replaceAll('&amp;', '&')).toContain(heading)
+    expect(html).not.toContain('evidenceNotes')
+  }
+  expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /')
+  expect((await request.get('/icons/mark.svg')).headers()['content-type']).toContain('image/svg')
+  expect((await request.get('/no-asset.webp')).status()).toBe(404)
+})
+
+test('static deep links retain readable content without scripts', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto('/projects')
+    await page.getByRole('link', { name: 'Does AI Invade Your Privacy?' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Does AI Invade Your Privacy?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'My contribution' })).toBeVisible()
+  } finally { await context.close() }
+})
+
+test('text enlargement preserves the reading layout', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 })
+  for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact']) {
+    await page.goto(path)
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768)
+    await expect(page.locator('h1')).toBeVisible()
+  }
+})
+
+for (const width of [320, 390, 768, 1440]) {
+  test('reflow at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 768 ? 1024 : width === 1440 ? 900 : 844 })
+    for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact']) {
+      await page.goto(path)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+  })
+}
+for (const theme of ['light', 'dark'] as const) {
+  test('axe WCAG checks in ' + theme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    for (const [path] of pages) {
+      await page.goto(path)
+      await expect(page.locator('h1')).toBeVisible()
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(result.violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })), path).toEqual([])
+    }
+  })
+}
