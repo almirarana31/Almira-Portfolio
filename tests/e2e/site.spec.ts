@@ -189,8 +189,9 @@ test('unknown and draft routes recover and optional assets fall back', async ({ 
   await page.goto('/projects/privasimu')
   await expect(page.getByRole('img', { name: /PRIVASIMU dashboard/ })).toBeVisible()
   await page.goto('/contact')
-  await expect(page.getByText('Public contact details are currently unavailable.')).toBeVisible()
-  await expect(page.locator('[href^="mailto:"]')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'almira.rana31@gmail.com' })).toHaveAttribute('href', 'mailto:almira.rana31@gmail.com')
+  await expect(page.getByRole('link', { name: '+61 432 703 879' })).toHaveAttribute('href', 'tel:+61432703879')
+  await expect(page.getByRole('main').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://id.linkedin.com/in/almira-rana-60861b294')
 })
 
 test('the supplied portrait loads and the résumé downloads from both entry points', async ({ page, request }) => {

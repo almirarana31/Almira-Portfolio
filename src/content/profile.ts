@@ -41,8 +41,8 @@ export const research: Publication[] = [
   },
 ]
 export const skills = [
-  { title: 'IT & Product', items: ['Technical documentation', 'Platform presentations', 'Customer support'] },
-  { title: 'Software', items: ['Web applications', 'Algorithms', 'Data structures'] },
-  { title: 'AI & Research', items: ['Model evaluation', 'Federated learning', 'AI privacy'] },
-  { title: 'Game Development', items: ['One-on-one mentoring', 'Explaining game development concepts'] },
+  { title: 'IT & Product', items: ['Technical documentation', 'Platform presentations', 'Customer support', 'UX research', 'UX design', 'Web design', 'IT consulting', 'Product development', 'Project coordination', 'Workshop facilitation'] },
+  { title: 'Software', items: ['Web applications', 'Algorithms', 'Data structures', 'Web development', 'Application development', 'Custom software development', 'Python', 'Java', 'React', 'TypeScript', 'SQLite'] },
+  { title: 'AI & Research', items: ['Model evaluation', 'Federated learning', 'AI privacy', 'Data visualization', 'Tableau', 'Sentiment analysis', 'Machine learning', 'XGBoost', 'Generative AI foundations'] },
+  { title: 'Game Development', items: ['One-on-one mentoring', 'Explaining game development concepts', 'Unity', 'C#', 'Roblox Studio', 'Luau'] },
 ]

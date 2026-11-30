@@ -71,8 +71,10 @@ export default function Info({ page }: { page: Page }) {
         {config.email ? <><p><a href={'mailto:' + config.email}>{config.email}</a></p><button className="button secondary" onClick={async () => {
           try { await navigator.clipboard.writeText(config.email); setMessage('Email address copied.') }
           catch { setMessage('Could not copy. Select the address to copy it manually.') }
-        }}>Copy email address</button><p role="status">{message}</p></> : <p className="muted">Public contact details are currently unavailable.</p>}
+        }}>Copy email address</button><p role="status">{message}</p></> : null}
+        {config.phone && <p><a href={'tel:' + config.phone.replace(/\s/g, '')}>{config.phone}</a></p>}
         {config.socials.length > 0 && <ul>{config.socials.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>}
+        {!config.email && !config.phone && !config.socials.length && <p className="muted">Public contact details are currently unavailable.</p>}
       </section>
       <section className="panel feature-panel" id="resume" tabIndex={-1}><h2>Résumé</h2><ResumeLinks lens={interactive ? getLens(read('ar-lens')) : undefined}/>
         <Link className="text-link" to="/experience">View experience</Link>

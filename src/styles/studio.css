@@ -176,7 +176,7 @@ h3 { font-size: 1.47rem; }
 .skill-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 23px 16px; }
 .skill h3 { font-family: inherit; font-weight: 740; letter-spacing: -.02em; font-size: .95rem; margin-bottom: 7px; }
 .skill-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
-.skill-buttons button { min-height: 44px; padding: 6px 11px; border-radius: 52% 42% 46% 42% / 35% 38% 42% 45%; color: #302b3d; background: var(--project-back); font-size: .83rem; font-weight: 660; }
+.skill-buttons button { min-height: 44px; padding: 6px 11px; border-radius: 16px; color: #302b3d; background: var(--project-back); font-size: .83rem; font-weight: 660; }
 .skill-buttons button, .skill-evidence h3 { max-width: 100%; overflow-wrap: anywhere; }
 .skill-buttons button[aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
 .skill-buttons button:hover { text-decoration: underline; }

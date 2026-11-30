@@ -1,7 +1,10 @@
 {
   "siteUrl": "",
-  "email": "",
-  "socials": [],
+  "email": "almira.rana31@gmail.com",
+  "phone": "+61 432 703 879",
+  "socials": [
+    { "label": "LinkedIn", "url": "https://id.linkedin.com/in/almira-rana-60861b294" }
+  ],
   "resumes": [
     { "label": "Download résumé", "src": "/resumes/Almira_Rana_Resume.pdf", "size": "94 KB" }
   ],
