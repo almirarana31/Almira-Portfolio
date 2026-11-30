@@ -19,8 +19,8 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow identity"><span aria-hidden="true"/> Almira Rana</p>
-        <h1>I build apps and <em>games.</em></h1>
-        <p className="hero-intro">Hi, I’m Almira. I study computer science in Wollongong. I make desktop apps and games, and I’ve worked on research about AI and privacy.</p>
+        <h1>Software <em>Developer</em></h1>
+        <p className="hero-intro">I’m a computer science student based in Wollongong. My work includes web and desktop applications, game development and research on AI privacy.</p>
         <div className="hero-actions"><a href="#selected-work" className="button primary" onPointerMove={event => {
           if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
           const rect = event.currentTarget.getBoundingClientRect()
