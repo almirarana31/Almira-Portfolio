@@ -40,7 +40,7 @@ export default function Info({ page }: { page: Page }) {
       </div></details>)}</section>)}</div>
   </>
   if (page === 'research') return <>
-    <Intro title="Research & education">My academic work explores AI privacy, ethics and social media engagement.</Intro>
+    <Intro title="Research & education">My papers cover privacy in AI and how people engage with mental health posts on social media.</Intro>
     <section className="reading"><h2>Papers and presentations</h2>
       {research.map(item => <article className="panel timeline-item" key={item.title}>
         <h3>{item.title}</h3>
@@ -59,7 +59,7 @@ export default function Info({ page }: { page: Page }) {
   </>
   if (page === 'about') return <>
     <Intro title="About Almira">{site.intro}</Intro>
-    <section className="reading case-body"><h2>How I approach product work</h2><p>I start with the person using the system and the decision they need to make. My internship gave me practice communicating technical details to different audiences, and teaching helped me break unfamiliar ideas into steps people can try for themselves.</p>
+    <section className="reading case-body"><h2>What I’ve learned from work and teaching</h2><p>At PRIVASIMU, I built web apps and showed clients how the platform worked. As a tutor, I learned to explain a concept by giving students something they could try on their own.</p>
       <h2>Education across three countries</h2><p>I began with an engineering foundation year at the University of Twente, pursued computer science at BINUS University International and continued through a double-degree programme at the University of Wollongong. I’m fluent in English and Indonesian.</p></section>
     <section className="section"><h2>Skills by capability</h2><SkillGroups/></section>
     <Link className="button primary" to="/contact">{config.resumes.length ? 'Contact & résumé' : 'Contact details'}</Link>

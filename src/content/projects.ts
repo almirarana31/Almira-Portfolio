@@ -35,29 +35,29 @@ const ticketnestTranscript: Media = {
 export const projects: Project[] = [
   {
     slug: 'ai-privacy', title: 'Does AI Invade Your Privacy?',
-    summary: 'Exploring how privacy-preserving machine learning changes what a model can learn and what users can understand.',
+    summary: 'A team research project comparing how two privacy methods affect model accuracy and how we explain predictions.',
     type: 'Academic team project', categories: ['AI & Research', 'Software', 'IT & Product'],
     featured: true, published: true, role: 'Model & Evaluation Lead', technologies: ['DP-SGD', 'Federated learning', 'SHAP'],
     art: 'privacy', thumbnail: privacyDataset,
     media: [privacyDataset, { src: '/images/projects/ai-privacy/live-app.png', width: 1440, height: 900, alt: 'Welcome to Privacy Playground dialog explaining the privacy and accuracy trade-off', caption: 'Welcome dialog captured from the live Privacy Playground.' }],
     links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/ai-privacy', kind: 'repo' }, { label: 'Open live demo', url: 'https://ai-privacy-frontend.vercel.app', kind: 'demo' }],
     sections: [
-      { title: 'The problem', body: 'Privacy trade-offs in machine learning are hard to see when results are presented as a single performance metric. Our academic team explored how to make those trade-offs easier to compare and discuss.' },
-      { title: 'My contribution', body: 'As Model & Evaluation Lead, I focused on model comparison and evaluation for the team. The study explored differential privacy and federated learning with logistic regression and feedforward neural networks.' },
-      { title: 'Evaluation approach', body: 'The project scope included cross-validation on the CDC Diabetes and Adult datasets, interpretation with SHAP, and a user survey. The team structured its communication around exploration, dataset context and interpretation.' },
-      { title: 'Limitations', body: 'Privacy and utility depend on the dataset, model and evaluation protocol. The application demonstrates these trade-offs in the scope of the project’s experiments.' },
+      { title: 'The problem', body: 'One accuracy score can hide what changes when you add privacy protections. We wanted people to be able to compare those changes for themselves.' },
+      { title: 'My contribution', body: 'I led the model comparison and evaluation. We tested differential privacy and federated learning with logistic regression and feedforward neural networks.' },
+      { title: 'How we tested it', body: 'We used cross-validation on the CDC Diabetes and Adult datasets, used SHAP to explain predictions and ran a user survey.' },
+      { title: 'Limitations', body: 'The results depend on the data, the model and how it was tested. The app shows the results from our experiments.' },
     ],
   },
   {
     slug: 'privasimu', title: 'PRIVASIMU',
     summary: 'Web application development and technical documentation for an enterprise platform.',
     type: 'Professional experience', status: 'Internship', categories: ['IT & Product', 'Software'],
-    featured: true, published: true, role: 'Information Technology Intern', dateLabel: 'Sep 2025 – Jul 2026',
+    featured: true, published: true, role: 'Information Technology Intern', dateLabel: 'Sep 2025 to Jul 2026',
     technologies: [], art: 'platform', thumbnail: privasimuDashboard, media: [],
     links: [{ label: 'Visit PRIVASIMU’s website', url: 'https://www.privasimu.com/', kind: 'demo' }],
     sections: [
       { title: 'The work', body: 'During my internship in Jakarta, I built web applications, supported software development and authored technical documentation.' },
-      { title: 'Product communication', body: 'I led internal projects and presented the company platform to enterprise clients and partners, translating technical functionality into explanations for the audience.' },
+      { title: 'Client demos', body: 'I led internal projects and showed clients and potential partners how the platform worked.' },
     ],
   },
   {

@@ -7,3 +7,6 @@ test-results/
 
 .ssr/
 /debug.log
+
+*.[mM][dD]
+!/README.md

@@ -34,7 +34,7 @@ export function Mascot({ desk = false, accessory = false }: { desk?: boolean; ac
     requestAnimationFrame(() => (next ? toggle.current : button.current)?.focus())
   }
   const [path, recommendation] = pathname.startsWith('/projects') ? ['/projects/desktop-pet','Pocket Companion app'] : ['/projects/animal-parks','Animal Parks']
-  const message = reaction ? 'A little inspiration for your next click.' : desk ? 'Hi, I’m Pip! Pick something on the desk.' : pathname === '/research' ? 'Curiosity makes good notes.' : pathname === '/experience' ? 'Every little step counts.' : 'Hello again!'
+  const message = reaction ? 'Thanks for stopping by!' : desk ? 'Hi, I’m Pip! Pick something on the desk.' : pathname === '/research' ? 'Found a paper to read?' : pathname === '/experience' ? 'Want to see where Almira’s worked?' : 'Hello again!'
   if (hidden) return <button ref={toggle} type="button" className={'mascot-show ' + (desk ? 'desk-mascot' : '')} onClick={() => changeVisibility(false)}>Show Pip</button>
   return <aside className={'mascot ' + (desk ? 'desk-mascot' : 'footer-mascot')} aria-label="Pip, portfolio mascot">
     <div className="mascot-bubble"><p aria-live="polite">{message}</p>{reaction && <Link to={path}>{recommendation}</Link>}</div>

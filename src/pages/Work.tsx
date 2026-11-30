@@ -25,7 +25,7 @@ export default function Work() {
   }
   function clear() { setParams(explore ? { view: 'explore' } : {}, { preventScrollReset: true }) }
   return <>
-    <div className="page-intro"><Link className="breadcrumb" to="/">Home</Link><h1>Work</h1><p>Explore research, enterprise IT experience, personal software and game development.</p></div>
+    <div className="page-intro"><Link className="breadcrumb" to="/">Home</Link><h1>Work</h1><p>Here are the apps and games I’ve worked on, along with my internship and research projects.</p></div>
     <div className="view-switch" role="group" aria-label="Project view">
       <button type="button" aria-pressed={!explore} onClick={() => change('view', '')}>Gallery</button>
       <button type="button" aria-pressed={explore} onClick={() => change('view', 'explore')}>Explore mode</button>

@@ -19,8 +19,8 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow identity"><span aria-hidden="true"/> Almira Rana</p>
-        <h1>Curiosity turned into <em>creation.</em></h1>
-        <p className="hero-intro">Hi, I’m Almira — a developer, creative technologist and product-focused problem solver exploring software, AI and interactive experiences.</p>
+        <h1>I build apps and <em>games.</em></h1>
+        <p className="hero-intro">Hi, I’m Almira. I study computer science in Wollongong. I make desktop apps and games, and I’ve worked on research about AI and privacy.</p>
         <div className="hero-actions"><a href="#selected-work" className="button primary" onPointerMove={event => {
           if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
           const rect = event.currentTarget.getBoundingClientRect()
@@ -29,7 +29,7 @@ export default function Home() {
         }} onPointerLeave={event => {
           event.currentTarget.style.removeProperty('--pull-x')
           event.currentTarget.style.removeProperty('--pull-y')
-        }}>Explore my work <ArrowDown size={17} aria-hidden="true"/></a>
+        }}>View my work <ArrowDown size={17} aria-hidden="true"/></a>
           <Link className="button secondary" to="/quick-view#resume">View résumé</Link>
         </div>
         <span className="location"><MapPin size={17} aria-hidden="true"/>{site.location}</span>
@@ -44,7 +44,7 @@ export default function Home() {
     <section className="section" id="selected-work" tabIndex={-1}>
       <div className="section-head"><h2>Selected work</h2><Link className="text-link" to="/projects">Browse all work <ArrowUpRight size={18} aria-hidden="true"/></Link></div>
       <div className="lens-bar">
-        <div><h3>Career lens</h3><p>Bring the projects most relevant to you to the top.</p></div>
+        <div><h3>Career lens</h3><p>Choose an area to see those projects first.</p></div>
         <div className="pills" role="group" aria-label="Career lens">
           {lenses.map(option => <button key={option.id} type="button" className="pill" aria-pressed={lens === option.id} onClick={() => choose(option.id)}>{option.name}</button>)}
         </div>
@@ -55,7 +55,7 @@ export default function Home() {
       <article className="panel feature-panel"><p className="eyebrow">Experience</p><h2>{experience[0].title}</h2><p className="muted">{experience[0].organisation} · {experience[0].date}</p><p>{experience[0].description}</p><Link className="text-link" to="/experience">View experience <ArrowUpRight size={18} aria-hidden="true"/></Link></article>
       <article className="panel feature-panel"><p className="eyebrow">Research</p><h2>Ethics and AI privacy</h2><p>{research[0].title}</p><Link className="text-link" to="/research">View research <ArrowUpRight size={18} aria-hidden="true"/></Link></article>
     </section>
-    <section className="section" id="skills"><h2>Skills in practice</h2><SkillGroups lens={lens}/></section>
-    <section className="section contact-banner"><h2>Let’s connect</h2><Link to="/contact" className="button primary">Contact details <ArrowUpRight size={18} aria-hidden="true"/></Link></section>
+    <section className="section" id="skills"><h2>Skills</h2><SkillGroups lens={lens}/></section>
+    <section className="section contact-banner"><h2>Get in touch</h2><Link to="/contact" className="button primary">Contact details <ArrowUpRight size={18} aria-hidden="true"/></Link></section>
   </>
 }

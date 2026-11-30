@@ -42,7 +42,7 @@ export const showcaseProjects: Project[] = [
   },
   {
     slug: 'cherrypick', title: 'CherryPick',
-    summary: 'A local-first Chrome extension for capturing job listings and keeping applications, interviews and follow-ups organised.',
+    summary: 'A Chrome extension that saves job listings and helps you keep track of applications, interviews and follow-ups.',
     type: 'Browser extension', categories: ['IT & Product', 'Software'],
     featured: true, published: true, technologies: ['React', 'TypeScript', 'Chrome Manifest V3'], art: 'files',
     thumbnail: cherryDashboard,
@@ -50,7 +50,7 @@ export const showcaseProjects: Project[] = [
     links: [{ label: 'View on GitHub', url: 'https://github.com/almirarana31/CherryPick', kind: 'repo' }],
     sections: [
       { title: 'Application workflow', body: 'Capture a listing or enter it manually, review the details, then track its progress in a Kanban board or searchable list. The calendar brings interviews, deadlines and follow-ups together.' },
-      { title: 'Local data', body: 'The extension stores records in Chrome and supports CSV reporting plus JSON backup and restore. Listing capture was tested against fixtures, and compatibility with live job sites can vary.' },
+      { title: 'Where the data goes', body: 'Chrome stores your records. You can export a CSV or back up and restore your records as JSON. I tested listing capture with sample pages, so results can vary on live job sites.' },
     ],
   },
   {
