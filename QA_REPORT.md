@@ -92,3 +92,42 @@ The updated build passed lint, type checking, eight unit and component tests, an
 ## Game and software additions
 
 Pocket Companion uses native project screenshots. CherryPick was captured from the actual Chrome extension in a fresh browser profile. Animal Parks uses store artwork made from in-game captures, The Last Department uses labelled promotional art, and The Ward uses screenshots from the team presentation. The Last Department link uses its documented place ID. Animal Parks links to the creator profile while its direct experience URL awaits verification.
+
+## Creative redesign
+
+The redesign retains the nine project case studies, published research links, experience records and Node.js 26 static build. Quick View has its own pre-rendered route and is available in the main navigation. The résumé control leads to Quick View’s résumé area, where the existing availability message is shown while no approved public PDF is configured.
+
+| Area | Verification |
+| --- | --- |
+| Workspace | Checked labelled navigation objects, keyboard and pointer movement of the bounded star, reset, the coffee interaction and mascot accessory. |
+| Mascot | Checked the reaction and recommendation, visibility after refresh, focus after hiding and restoring, and reduced-motion behaviour. Cursor tracking only runs for a fine pointer with motion enabled. |
+| Work | Checked URL filters, history, overview expansion and switching between Gallery and Explore mode. The conventional gallery and case links remain available. |
+| Skills and milestones | Checked the skill evidence and case links, and expanded the Netherlands education milestone. The experience timeline includes the existing Australian and Indonesian roles. |
+| Quick View | Checked direct navigation, the résumé anchor, career discipline selection and related case links. The existing optional résumé download component has unit coverage using a fixture. |
+| Responsive and static | Checked 320, 390, 768 and 1440 px widths, 200% text sizing, JS-disabled case links, and pre-rendered route metadata. The redesigned site retains the existing static Vercel configuration. |
+| Visual review | Checked the desktop, tablet and mobile compositions. Moved the reset control clear of Pip’s speech bubble, corrected dark case detail contrast and wrapped long skill labels at enlarged text sizes. |
+
+### Redesign screenshots
+
+| Screen | Desktop | Tablet | Mobile |
+| --- | --- | --- | --- |
+| Home | [Desktop](qa/screenshots/desktop-home.png) | [Tablet](qa/screenshots/tablet-home.png) | [Mobile](qa/screenshots/mobile-home.png) |
+| Work | [Desktop](qa/screenshots/desktop-work.png) | [Tablet](qa/screenshots/tablet-work.png) | [Mobile](qa/screenshots/mobile-work.png) |
+| Explore | [Desktop](qa/screenshots/desktop-explore.png) | [Tablet](qa/screenshots/tablet-explore.png) | [Mobile](qa/screenshots/mobile-explore.png) |
+| Case study | [Desktop](qa/screenshots/desktop-case-study.png) | [Tablet](qa/screenshots/tablet-case-study.png) | [Mobile](qa/screenshots/mobile-case-study.png) |
+| Experience | [Desktop](qa/screenshots/desktop-experience.png) | [Tablet](qa/screenshots/tablet-experience.png) | [Mobile](qa/screenshots/mobile-experience.png) |
+| Quick View | [Desktop](qa/screenshots/desktop-quick-view.png) | [Tablet](qa/screenshots/tablet-quick-view.png) | [Mobile](qa/screenshots/mobile-quick-view.png) |
+
+### Redesign verification results
+
+The Node.js 26 production build, lint, type checking, eight unit and component tests, and 23 Chromium browser tests passed. The browser suite includes light and dark axe scans across the public routes and Explore mode. An Edge 158 smoke test opened a game case study through the illustrated map. A 390 px touch smoke test verified the sticker, coffee interaction and onward Games navigation. The coffee message now appears below the workspace, leaving the destination controls available.
+
+Mobile-default Lighthouse 13.6.0 results from local production preview:
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | 99 | 100 | 100 | 66 | 0.9 s | 0 |
+| Work | 100 | 100 | 100 | 66 | 0.9 s | 0.001 |
+| Quick View | 100 | 100 | 100 | 63 | 0.9 s | 0.016 |
+
+The review build still disables indexing while the production origin is unset. The scope of this run was local Windows, Chromium and Edge. Firefox, WebKit and the live Vercel deployment were outside the browser and deployment checks.

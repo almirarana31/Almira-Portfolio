@@ -1,6 +1,6 @@
 # Almira Rana’s portfolio
 
-A static React and TypeScript portfolio for Australian technology recruiters. The site includes a career lens, shareable project filters, four case studies, experience, research and education, an about page, and a contact and résumé page. It uses local content, locally hosted fonts and browser storage for preferences.
+A static React and TypeScript portfolio for Australian technology recruiters. The illustrated homepage, project gallery, optional Explore mode and Quick View offer different ways to reach the same verified work. It uses local content, locally hosted fonts and browser storage for preferences.
 
 ## Run locally
 
@@ -45,7 +45,10 @@ Playwright starts a production preview on port 4173. Leave that port available w
 
 - `src/content/` holds typed projects, career history and academic content.
 - `site.config.json` holds approved public contact, résumé and SEO settings.
+- `public/resumes/` holds the downloadable PDF, and `public/profile/` holds the Quick View headshot.
 - `src/pages/` and `src/components/` render shared page templates and interactions.
 - `scripts/` validates content and emits static HTML, metadata and crawler files.
+- `src/components/DeskArt.tsx`, `Workspace.tsx` and `Mascot.tsx` contain the original desk illustrations and the interactive companion. Theme, career lens, mascot visibility and the discovered accessory are saved locally.
+- `src/content/skill-evidence.ts` maps individual skills to verified applications and case studies.
 
 The production preview serves clean URLs for generated files and returns a 404 for unknown local routes. The Vercel configuration serves clean URLs and rewrites unknown extensionless paths to the 404 shell. Verify the HTTP status and routing on Vercel after an authorised deployment. Client-side search, filtering, preferences and media controls require JavaScript. The static HTML gives crawlers route-specific content and metadata. Social preview rendering and indexing depend on the configured domain and crawler.

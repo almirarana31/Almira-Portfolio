@@ -21,7 +21,8 @@ Edit `research`, `education`, `experience` and `skills` in `src/content/profile.
 ## Configure contact, résumé and SEO
 
 - Set `email` to an approved professional address and add approved LinkedIn and GitHub entries as `{ "label": "...", "url": "https://..." }` in `socials`. The public email will support both mailto and copying. Empty settings show an availability message.
-- Save an approved, redacted PDF under `public/resumes/`. Add `{ "label": "Download résumé", "src": "/resumes/almira-rana.pdf", "size": "120 KB" }` to `resumes`, using the actual size. An optional `lens` of `product`, `software`, `ai`, `game` or `all` helps order multiple PDFs. Header and hero résumé access appears once a file is configured.
+- Replace `public/resumes/Almira_Rana_Resume.pdf` when updating the public résumé. Update its displayed size in `site.config.json`. An optional `lens` of `product`, `software`, `ai`, `game` or `all` helps order multiple PDFs.
+- Replace `public/profile/almira-rana.jpg` to update the Quick View portrait. If the new image has different dimensions, update the image attributes in `src/pages/Info.tsx`.
 - Set `siteUrl` to the canonical HTTPS origin. For social cards, place an approved public image under `public/images/` and point `socialImage` to its public path. Rebuild to update the metadata, sitemap and crawler rules.
 - Open the production preview and verify links, copy feedback, PDF download and responsive rendering. Recheck links and the page source on the authorised host.
 
@@ -30,7 +31,7 @@ Edit `research`, `education`, `experience` and `skills` in `src/content/profile.
 | Area | Owner confirmation or material required |
 | --- | --- |
 | Contact | Approved professional email, LinkedIn and GitHub URLs. |
-| Résumé | Approved redacted PDF and optional role-specific versions. The supplied CV was used as a content reference. |
+| Résumé | The supplied PDF is configured. Add role-specific versions when available. |
 | AI privacy project | Final report, exact timeframe and any publishable metrics with evaluation protocol. The gallery includes a live capture and a screenshot from the public repository. |
 | PRIVASIMU | The portfolio uses the dashboard image from the employer’s public website for context. Obtain approval before adding internal screens or employer files. |
 | File Butler and TicketNest | Public repository links and product evidence are included. Add an approved Discord interface capture if you want to show TicketNest’s in-server workflow. |

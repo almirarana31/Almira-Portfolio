@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const pages = [
-  ['/', /Where technology/], ['/projects', 'Work'], ['/experience', 'Experience'],
+  ['/', /Curiosity turned into creation/], ['/projects', 'Work'], ['/experience', 'Experience'],
   ['/research', 'Research & education'], ['/about', 'About Almira'], ['/contact', 'Contact'],
+  ['/quick-view', 'Quick View'],
   ['/projects/ai-privacy', 'Does AI Invade Your Privacy?'], ['/projects/privasimu', 'PRIVASIMU'],
   ['/projects/file-butler', 'File Butler'], ['/projects/ticketnest', 'TicketNest'],
   ['/projects/desktop-pet', 'Pocket Companion'], ['/projects/cherrypick', 'CherryPick'],
@@ -105,7 +106,78 @@ test('theme modes, persistence, system scheme and reduced motion', async ({ page
   await theme.selectOption('dark')
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
   await theme.selectOption('system')
-  await expect(page.locator('.monogram')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.route-content')).toHaveCSS('animation-name', 'none')
+})
+
+test('workspace objects, mascot, coffee accessory and sticker reset respond to input', async ({ page }) => {
+  await page.goto('/')
+  const desk = page.getByRole('region', { name: 'Interactive workspace' })
+  await expect(desk.getByRole('link', { name: 'Software', exact: true })).toHaveAttribute('href', '/projects?category=Software')
+  const star = desk.getByRole('button', { name: /Move star sticker/ })
+  await star.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(star).toHaveAttribute('style', /12px/)
+  await desk.getByRole('button', { name: 'Reset star sticker' }).click()
+  await expect(star).toHaveAttribute('style', /0px/)
+  await page.mouse.move(0, 0)
+  const box = (await star.boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2 + 32, box.y + box.height / 2 + 10)
+  await page.mouse.up()
+  await expect(star).toHaveAttribute('style', /32px/)
+  await desk.getByRole('button', { name: 'Coffee break' }).click()
+  await expect(desk.getByText('Coffee acquired. Pip found a star!')).toBeVisible()
+  await desk.getByRole('button', { name: 'Say hello to Pip' }).click()
+  await expect(desk.getByRole('link', { name: 'Animal Parks' })).toBeVisible()
+  await desk.getByRole('button', { name: 'Hide Pip' }).click()
+  await expect(desk.getByRole('button', { name: 'Show Pip' })).toBeFocused()
+  await page.reload()
+  await expect(desk.getByRole('button', { name: 'Show Pip' })).toBeVisible()
+  await desk.getByRole('button', { name: 'Show Pip' }).click()
+  await expect(desk.getByRole('button', { name: 'Say hello to Pip' })).toBeFocused()
+})
+
+test('exploration, case notes, skill evidence, timeline and Quick View remain reachable', async ({ page }) => {
+  await page.goto('/projects')
+  await page.getByRole('button', { name: 'Explore mode' }).click()
+  const universe = page.getByRole('region', { name: 'Project universe' })
+  await universe.getByRole('button', { name: 'Game Arcade' }).click()
+  await expect(page.getByRole('status')).toHaveText('3 projects')
+  await page.locator('.project-details summary').first().click()
+  await expect(page.getByRole('link', { name: 'Read case study' })).toBeVisible()
+  await page.getByRole('button', { name: 'Gallery', exact: true }).click()
+  await expect(universe).toHaveCount(0)
+  await expect(page.getByRole('status')).toHaveText('3 projects')
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Model evaluation' }).click()
+  await expect(page.getByRole('region', { name: 'Selected skill evidence' }).getByRole('link', { name: /Privacy/ })).toBeVisible()
+  await page.getByRole('link', { name: 'View résumé' }).click()
+  await expect(page.locator('#resume')).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Quick View', level: 1 })).toBeVisible()
+  await page.getByLabel('Prioritise by discipline').selectOption('game')
+  await expect(page.locator('.quick-view .quick-list').first().getByRole('link').first()).toHaveText('Animal Parks')
+  await page.goto('/research')
+  const milestone = page.getByText('University of Twente', { exact: true })
+  await milestone.click()
+  await expect(page.getByText('Engineering Foundation Year', { exact: true })).toBeVisible()
+})
+
+test('touch visitors can use desk controls after discovering the coffee accessory', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  try {
+    const page = await context.newPage()
+    await page.goto('/')
+    const star = page.getByRole('button', { name: /Move star sticker/ })
+    await star.tap()
+    await expect(star).toHaveAttribute('style', /12px/)
+    await page.getByRole('button', { name: 'Coffee break' }).tap()
+    await expect(page.getByText('Coffee acquired. Pip found a star!')).toBeVisible()
+    await page.getByRole('button', { name: 'Say hello to Pip' }).tap()
+    await expect(page.getByRole('region', { name: 'Interactive workspace' }).getByRole('link', { name: 'Animal Parks' })).toBeVisible()
+    await page.getByRole('link', { name: 'Games', exact: true }).tap()
+    await expect(page.getByRole('status')).toHaveText('3 projects')
+  } finally { await context.close() }
 })
 
 test('unknown and draft routes recover and optional assets fall back', async ({ page }) => {
@@ -118,8 +190,27 @@ test('unknown and draft routes recover and optional assets fall back', async ({ 
   await expect(page.getByRole('img', { name: /PRIVASIMU dashboard/ })).toBeVisible()
   await page.goto('/contact')
   await expect(page.getByText('Public contact details are currently unavailable.')).toBeVisible()
-  await expect(page.getByText('A public résumé is currently unavailable.')).toBeVisible()
-  await expect(page.locator('[download], [href^="mailto:"]')).toHaveCount(0)
+  await expect(page.locator('[href^="mailto:"]')).toHaveCount(0)
+})
+
+test('the supplied portrait loads and the résumé downloads from both entry points', async ({ page, request }) => {
+  const file = await request.get('/resumes/Almira_Rana_Resume.pdf')
+  expect(file.ok()).toBe(true)
+  expect(file.headers()['content-type']).toContain('application/pdf')
+  expect((await file.body()).subarray(0, 5).toString()).toBe('%PDF-')
+  for (const path of ['/quick-view#resume', '/contact#resume']) {
+    await page.goto(path)
+    if (path.startsWith('/quick-view')) {
+      const portrait = page.getByRole('img', { name: 'Portrait of Almira Rana' })
+      await expect(portrait).toBeVisible()
+      expect(await portrait.evaluate((image: HTMLImageElement) => image.decode().then(() => image.naturalWidth))).toBe(844)
+    }
+    const downloadPromise = page.waitForEvent('download')
+    await page.getByRole('link', { name: /Download résumé/ }).click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe('Almira_Rana_Resume.pdf')
+    expect(await download.failure()).toBeNull()
+  }
 })
 
 test('published evidence loads and project repositories are accessible on cards and case studies', async ({ page }) => {
@@ -177,7 +268,7 @@ test('static deep links retain readable content without scripts', async ({ brows
 
 test('text enlargement preserves the reading layout', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 })
-  for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact']) {
+  for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact', '/quick-view']) {
     await page.goto(path)
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768)
@@ -188,8 +279,9 @@ test('text enlargement preserves the reading layout', async ({ page }) => {
 for (const width of [320, 390, 768, 1440]) {
   test('reflow at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: width === 768 ? 1024 : width === 1440 ? 900 : 844 })
-    for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact']) {
+    for (const path of ['/', '/projects', '/projects/ai-privacy', '/contact', '/quick-view', '/projects?view=explore']) {
       await page.goto(path)
+      if (path.includes('explore')) await expect(page.getByRole('region', { name: 'Project universe' })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     }
   })
@@ -197,9 +289,10 @@ for (const width of [320, 390, 768, 1440]) {
 for (const theme of ['light', 'dark'] as const) {
   test('axe WCAG checks in ' + theme, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
-    for (const [path] of pages) {
+    for (const path of [...pages.map(([path]) => path), '/projects?view=explore']) {
       await page.goto(path)
       await expect(page.locator('h1')).toBeVisible()
+      if (path.includes('explore')) await expect(page.getByRole('region', { name: 'Project universe' })).toBeVisible()
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
       expect(result.violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })), path).toEqual([])
     }

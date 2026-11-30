@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { m } from 'motion/react'
 import { ArrowUpRight, FileText, Folder, Github, Layers3, LockKeyhole, Ticket, X } from 'lucide-react'
 import type { Media, Project } from '../content/project-schema'
 import { config } from '../lib/config'
 import { skills } from '../content/profile'
-import { lenses, type Lens } from '../lib/model'
+import { lenses, published, type Lens } from '../lib/model'
+import { skillEvidence } from '../content/skill-evidence'
 
 export function Art({ project, eager = false }: { project: Project; eager?: boolean }) {
   const Icon = { privacy: LockKeyhole, platform: Layers3, files: Folder, tickets: Ticket }[project.art]
@@ -20,18 +22,23 @@ export function Art({ project, eager = false }: { project: Project; eager?: bool
   </div>
 }
 
-export function ProjectCard({ project, heading: Title = 'h3' }: { project: Project; heading?: 'h2' | 'h3' }) {
+export function ProjectCard({ project, heading: Title = 'h3', animateLayout = false }: { project: Project; heading?: 'h2' | 'h3'; animateLayout?: boolean }) {
   const repository = project.links.find(link => link.kind === 'repo')
-  return <article className="project-card">
-    <Art project={project} />
+  const Card = animateLayout ? m.article : 'article'
+  const to = '/projects/' + project.slug
+  const overview = project.sections[0]
+  const accent = project.categories[0]
+  return <Card layout={animateLayout || undefined} className="project-card" data-discipline={accent}>
+    <div className="project-preview"><Art project={project} /></div>
     <div className="project-info">
-      <p className="eyebrow project-kind">{project.type}{project.status && project.status !== 'Concept' ? ' · ' + project.status : ''}</p>
-      <Title><Link to={'/projects/' + project.slug}>{project.title}<ArrowUpRight aria-hidden="true" size={19}/></Link></Title>
+      <p className="eyebrow project-kind">{project.type}{project.status && !project.type.toLowerCase().includes(project.status.toLowerCase()) ? ' · ' + project.status : ''}</p>
+      <Title><Link to={to}>{project.title}<ArrowUpRight aria-hidden="true" size={19}/></Link></Title>
       <p>{project.summary}</p>
       <div className="tags">{project.categories.map(category => <span key={category}>{category}</span>)}</div>
       {repository && <a className="text-link project-repo" href={repository.url} aria-label={project.title + ' on GitHub'}><Github size={17} aria-hidden="true"/> GitHub</a>}
+      {overview && <details className="project-details"><summary>Project notes</summary><p>{overview.body}</p><Link to={to}>Read case study</Link></details>}
     </div>
-  </article>
+  </Card>
 }
 
 export function ResumeLinks({ lens }: { lens?: Lens }) {
@@ -42,10 +49,22 @@ export function ResumeLinks({ lens }: { lens?: Lens }) {
 
 export function SkillGroups({ lens = 'all' }: { lens?: Lens }) {
   const category = lenses.find(item => item.id === lens)?.category
-  return <div className="skill-grid">{[...skills].sort((a,b) => Number(b.title === category) - Number(a.title === category)).map(skill =>
-    <article className={'panel skill' + (skill.title === category ? ' highlighted' : '')} key={skill.title}>
-      <h3>{skill.title}</h3><ul>{skill.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </article>)}</div>
+  const [selected, setSelected] = useState('')
+  const groups = [...skills].sort((a,b) => Number(b.title === category) - Number(a.title === category))
+  const current = selected || groups[0].items[0]
+  const evidence = skillEvidence[current]
+  const project = published.find(item => item.slug === evidence?.project)
+  return <div className="skill-playground">
+    <div className="skill-grid">{groups.map(group =>
+      <section className="skill" key={group.title} data-discipline={group.title}>
+        <h3>{group.title}</h3><div className="skill-buttons">{group.items.map(item => <button key={item} type="button" aria-pressed={item === current} onClick={() => setSelected(item)}>{item}</button>)}</div>
+      </section>)}</div>
+    <section className="skill-evidence" aria-label="Selected skill evidence">
+      <h3>{current}</h3><p aria-live="polite">{evidence?.text}</p>
+      {project && <Link className="text-link" to={'/projects/' + project.slug}>{project.title} case study</Link>}
+      {evidence?.experience && <Link className="text-link" to={evidence.experience}>Related experience</Link>}
+    </section>
+  </div>
 }
 
 export function Gallery({ media }: { media: Media[] }) {

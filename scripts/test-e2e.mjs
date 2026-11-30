@@ -15,7 +15,7 @@ try {
   for (let attempt = 0; attempt < 100 && !started && preview.exitCode === null; attempt++) await setTimeout(100)
   if (!started) throw new Error('Could not start the production preview on ' + origin)
   const response = await fetch(origin)
-  if (!response.ok || !(await response.text()).includes('Where technology')) throw new Error('Run npm run build before the browser tests.')
+  if (!response.ok || !(await response.text()).includes('<h1')) throw new Error('Run npm run build before the browser tests.')
   const runner = spawn(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...process.argv.slice(2)], { stdio: 'inherit' })
   process.exitCode = await new Promise((resolve, reject) => {
     runner.on('error', reject)

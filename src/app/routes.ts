@@ -2,13 +2,14 @@ import { site } from '../content/profile'
 import { published } from '../lib/model'
 import { config } from '../lib/config'
 
-export const navigation = [['/', 'Home'], ['/projects', 'Work'], ['/experience', 'Experience'], ['/research', 'Research'], ['/about', 'About'], ['/contact', 'Contact']]
+export const navigation = [['/', 'Home'], ['/projects', 'Work'], ['/experience', 'Experience'], ['/research', 'Research'], ['/about', 'About'], ['/contact', 'Contact'], ['/quick-view', 'Quick View']]
 const descriptions = new Map([
   ['/', site.intro], ['/projects', 'Explore academic research, enterprise IT experience and personal software projects by Almira Rana.'],
   ['/experience', 'Technical, customer-facing, teaching and leadership experience.'],
   ['/research', 'AI privacy research, education and credentials.'],
   ['/about', 'Learn about Almira Rana and her approach to product development.'],
   ['/contact', 'Contact and résumé availability for Almira Rana.'],
+  ['/quick-view', 'A concise overview of Almira Rana’s projects, skills, experience, education and résumé.'],
 ])
 export const publicRoutes = [...navigation.map(([path]) => path), ...published.map(project => '/projects/' + project.slug)]
 export const cleanPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/'

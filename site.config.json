@@ -2,6 +2,8 @@
   "siteUrl": "",
   "email": "",
   "socials": [],
-  "resumes": [],
+  "resumes": [
+    { "label": "Download résumé", "src": "/resumes/Almira_Rana_Resume.pdf", "size": "94 KB" }
+  ],
   "socialImage": ""
 }

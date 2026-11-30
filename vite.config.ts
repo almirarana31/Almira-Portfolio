@@ -6,7 +6,7 @@ import tailwind from '@tailwindcss/vite'
 import { projects } from './src/content/projects.ts'
 
 const published = projects.filter(item => item.published)
-const routes = new Set(['/', '/projects', '/about', '/contact', '/experience', '/research', ...published.map(project => '/projects/' + project.slug)])
+const routes = new Set(['/', '/projects', '/about', '/contact', '/experience', '/research', '/quick-view', ...published.map(project => '/projects/' + project.slug)])
 
 export default defineConfig({
   appType: 'mpa',

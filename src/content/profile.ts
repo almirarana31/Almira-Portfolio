@@ -16,9 +16,9 @@ export const experience = [
   { group: 'Leadership', title: 'Secretary', organisation: 'Robogals Jakarta', date: 'Oct 2023 – Jul 2025', description: 'Prepared proposals, correspondence and reports.' },
 ]
 export const education = [
-  { title: 'Bachelor of Computer Science (Double Degree)', organisation: 'University of Wollongong', date: 'Jul 2026 – Present' },
-  { title: 'Bachelor of Computer Science', organisation: 'BINUS University International', date: 'Sep 2023 – Present', note: '3.9 GPA' },
-  { title: 'Engineering Foundation Year', organisation: 'University of Twente', date: 'Sep 2022 – Jun 2023' },
+  { title: 'Bachelor of Computer Science (Double Degree)', organisation: 'University of Wollongong', date: 'Jul 2026 – Present', country: 'Australia' },
+  { title: 'Bachelor of Computer Science', organisation: 'BINUS University International', date: 'Sep 2023 – Present', country: 'Indonesia', note: '3.9 GPA' },
+  { title: 'Engineering Foundation Year', organisation: 'University of Twente', date: 'Sep 2022 – Jun 2023', country: 'Netherlands' },
 ]
 type Publication = {
   title: string; summary: string; authors?: string; venue?: string; year?: number

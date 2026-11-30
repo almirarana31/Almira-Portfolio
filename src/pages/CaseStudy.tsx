@@ -15,7 +15,7 @@ export default function CaseStudy() {
       <div className="tags">{project.categories.map(category => <span key={category}>{category}</span>)}</div>
       {project.links.length > 0 && <div className="hero-actions" aria-label="Project links">{project.links.map(link => <a className="button secondary" key={link.url} href={link.url}>{link.label}</a>)}</div>}
     </div>
-    <div className="case-grid">
+    <div className="case-grid" data-discipline={project.categories[0]}>
       <figure><Art project={project} eager/>{project.thumbnail && <figcaption>{project.thumbnail.caption}</figcaption>}</figure>
       <aside className="panel case-facts" aria-label="Project details"><h2>Project details</h2><dl>
         {project.role && <><dt>Role</dt><dd>{project.role}</dd></>}

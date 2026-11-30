@@ -1,19 +1,16 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType, type KeyboardEvent } from 'react'
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType, type KeyboardEvent } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Menu, X, SunMoon } from 'lucide-react'
 import Home from '../pages/Home'
 import { config } from '../lib/config'
 import { read, save, themeValue, type Theme } from '../lib/model'
 import { isPublicPath, navigation, metadata } from './routes'
+import { Bloom } from '../components/DeskArt'
+import { Mascot } from '../components/Mascot'
 
-const lazyPages = {
-  Work: lazy(() => import('../pages/Work')),
-  CaseStudy: lazy(() => import('../pages/CaseStudy')),
-  Info: lazy(() => import('../pages/Info')),
-}
-type Pages = { Work: ComponentType; CaseStudy: ComponentType; Info: ComponentType<ComponentProps<typeof lazyPages.Info>> }
+type Pages = { Work: ComponentType; CaseStudy: ComponentType; Info: ComponentType<ComponentProps<typeof import('../pages/Info').default>> }
 
-export function Shell({ pages = lazyPages }: { pages?: Pages }) {
+export function Shell({ pages }: { pages: Pages }) {
   const { Work, CaseStudy, Info } = pages
   const [theme, setTheme] = useState<Theme>('system')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -59,9 +56,9 @@ export function Shell({ pages = lazyPages }: { pages?: Pages }) {
     <a href="#main" className="skip">Skip to content</a>
     <header className="site-header" onKeyDown={escape}>
       <div className="header-inner wrap">
-        <Link className="wordmark" to="/" aria-label="AR. Almira Rana home" onClick={() => setMenuOpen(false)}>AR<span>.</span></Link>
+        <Link className="wordmark" to="/" aria-label="Almira Rana home" onClick={() => setMenuOpen(false)}><Bloom/><span>Almira Rana</span></Link>
         <nav ref={nav} aria-label="Main navigation" id="site-nav" className={menuOpen ? 'nav open' : 'nav'}>
-          {navigation.map(([path, label]) => <NavLink end={path === '/' || !isPublicPath(pathname)} key={path} to={path} onClick={() => { setMenuOpen(false); main.current?.focus({ preventScroll: true }) }}>{label}</NavLink>)}
+          {navigation.map(([path, label]) => <NavLink className={path === '/quick-view' ? 'quick-nav' : undefined} end={path === '/' || !isPublicPath(pathname)} key={path} to={path} onClick={() => { setMenuOpen(false); main.current?.focus({ preventScroll: true }) }}>{label}</NavLink>)}
         </nav>
         <div className="header-actions">
           <label className="theme"><SunMoon size={17} aria-hidden="true"/><select aria-label="Theme" value={theme} onChange={event => chooseTheme(event.target.value)}>
@@ -74,7 +71,7 @@ export function Shell({ pages = lazyPages }: { pages?: Pages }) {
     </header>
     <main id="main" className="wrap" ref={main} tabIndex={-1}>
       <Suspense fallback={<p role="status">Loading page…</p>}>
-        <Routes>
+        <div className="route-content" key={pathname}><Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/projects" element={<Work/>}/>
           <Route path="/projects/:slug" element={<CaseStudy/>}/>
@@ -82,14 +79,15 @@ export function Shell({ pages = lazyPages }: { pages?: Pages }) {
           <Route path="/research" element={<Info page="research"/>}/>
           <Route path="/about" element={<Info page="about"/>}/>
           <Route path="/contact" element={<Info page="contact"/>}/>
+          <Route path="/quick-view" element={<Info page="quick-view"/>}/>
           <Route path="*" element={<Info page="missing"/>}/>
-        </Routes>
+        </Routes></div>
       </Suspense>
     </main>
     <footer><div className="wrap footer-inner">
-      <p><Link to="/" className="wordmark" aria-label="AR. Almira Rana home">AR<span>.</span></Link> <span suppressHydrationWarning>© {new Date().getFullYear()} Almira Rana</span></p>
+      <p><Link to="/" className="wordmark" aria-label="Almira Rana home"><Bloom size={19}/><span>Almira Rana</span></Link> <span suppressHydrationWarning>© {new Date().getFullYear()}</span></p>
+      {pathname !== '/' && pathname !== '/quick-view' && <Mascot key={pathname}/>}
       <div>{config.socials.map(link => <a key={link.url} href={link.url}>{link.label}</a>)}<Link to="/contact">Contact</Link></div>
     </div></footer>
   </>
 }
-export default function App() { return <BrowserRouter><Shell/></BrowserRouter> }
