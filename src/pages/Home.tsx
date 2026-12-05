@@ -19,8 +19,8 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <p className="eyebrow identity"><span aria-hidden="true"/> Almira Rana</p>
-        <h1>Software <em>Developer</em></h1>
-        <p className="hero-intro">I’m a computer science student based in Wollongong. My work includes web and desktop applications, game development and research on AI privacy.</p>
+        <h1>Game <em>Developer</em></h1>
+        <p className="hero-intro">I’m a computer science student based in Wollongong. I’ve worked on games in Unity and Roblox Studio, built web and desktop apps, and researched AI privacy.</p>
         <div className="hero-actions"><a href="#selected-work" className="button primary" onPointerMove={event => {
           if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
           const rect = event.currentTarget.getBoundingClientRect()

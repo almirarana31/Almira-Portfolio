@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const pages = [
-  ['/', 'Software Developer'], ['/projects', 'Work'], ['/experience', 'Experience'],
+  ['/', 'Game Developer'], ['/projects', 'Work'], ['/experience', 'Experience'],
   ['/research', 'Research & education'], ['/about', 'About Almira'], ['/contact', 'Contact'],
   ['/quick-view', 'Quick View'],
   ['/projects/ai-privacy', 'Does AI Invade Your Privacy?'], ['/projects/privasimu', 'PRIVASIMU'],

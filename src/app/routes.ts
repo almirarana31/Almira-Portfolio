@@ -18,7 +18,7 @@ export function metadata(pathname: string) {
   const path = cleanPath(pathname)
   const project = published.find(item => '/projects/' + item.slug === path)
   const label = project?.title ?? navigation.find(([route]) => route === path)?.[1] ?? 'Page not found'
-  const title = path === '/' ? 'Almira Rana · Software Developer & Product-Focused Technologist' : label + ' | Almira Rana'
+  const title = path === '/' ? 'Almira Rana · Game Developer' : label + ' | Almira Rana'
   const description = project?.summary ?? descriptions.get(path) ?? 'This page could not be found.'
   const canonical = config.siteUrl && isPublicPath(path) ? new URL(path, config.siteUrl).href : ''
   return { title, description, canonical, image: canonical && config.socialImage ? new URL(config.socialImage, config.siteUrl).href : '', robots: canonical ? 'index, follow' : 'noindex, follow' }

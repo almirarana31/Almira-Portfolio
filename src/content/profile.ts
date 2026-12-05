@@ -1,6 +1,6 @@
 export const site = {
   name: 'Almira Rana',
-  role: 'Software developer and computer science student',
+  role: 'Game developer and computer science student',
   location: 'Wollongong, NSW, Australia',
   intro: 'I’m studying computer science at the University of Wollongong and BINUS. I build apps and games, and my research has covered AI privacy and social media.',
 }
